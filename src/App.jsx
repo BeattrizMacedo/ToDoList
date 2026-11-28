@@ -15,8 +15,8 @@ function App() {
   const [titulo, setTitulo] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
-  const [dataHora, setDataHora] = useState(new Date());
 
+  // Carrega as tarefas ao abrir a página
   useEffect(() => {
     async function carregarTarefas() {
       try {
@@ -32,14 +32,7 @@ function App() {
     carregarTarefas();
   }, []);
 
-  useEffect(() => {
-    const intervalo = setInterval(() => {
-      setDataHora(new Date());
-    }, 1000);
-
-    return () => clearInterval(intervalo);
-  }, []);
-
+  // Adiciona uma nova tarefa
   async function adicionarTarefa(event) {
     event.preventDefault();
 
@@ -69,6 +62,7 @@ function App() {
     }
   }
 
+  // Remove uma tarefa
   async function removerTarefa(objectId) {
     try {
       setErro("");
@@ -85,6 +79,7 @@ function App() {
     }
   }
 
+  // Marca ou desmarca uma tarefa
   async function alternarConclusao(tarefa) {
     try {
       setErro("");
@@ -110,7 +105,7 @@ function App() {
 
   return (
     <main className="container">
-      <h1>Just do it.</h1>
+      <h1>Minhas tarefas</h1>
 
       <form
         className="task-form"
@@ -118,8 +113,8 @@ function App() {
       >
         <input
           type="text"
-          placeholder="Add a task."
-          aria-label="New task"
+          placeholder="Adicione uma tarefa..."
+          aria-label="Nova tarefa"
           value={titulo}
           onChange={(event) =>
             setTitulo(event.target.value)
@@ -128,13 +123,9 @@ function App() {
         />
 
         <button type="submit">
-          I Got This!
+          Adicionar
         </button>
       </form>
-
-      <p className="date-time">
-        {dataHora.toLocaleString("pt-BR")}
-      </p>
 
       {erro && (
         <p className="error-message" role="alert">
@@ -144,13 +135,13 @@ function App() {
 
       {carregando ? (
         <p className="status-message">
-          Loading tasks...
+          Carregando tarefas...
         </p>
       ) : (
         <>
           {tarefas.length === 0 && (
             <p className="status-message">
-              No tasks yet.
+              Nenhuma tarefa cadastrada.
             </p>
           )}
 
@@ -169,7 +160,7 @@ function App() {
                   <button
                     type="button"
                     className="icon-button"
-                    aria-label="Toggle task completion"
+                    aria-label="Alterar conclusão da tarefa"
                     onClick={() =>
                       alternarConclusao(tarefa)
                     }
@@ -180,7 +171,7 @@ function App() {
                   <button
                     type="button"
                     className="icon-button"
-                    aria-label="Delete task"
+                    aria-label="Excluir tarefa"
                     onClick={() =>
                       removerTarefa(tarefa.objectId)
                     }

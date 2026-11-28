@@ -1,16 +1,74 @@
-# React + Vite
+# Minhas Tarefas — To-Do List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de gerenciamento de tarefas desenvolvida com React e integrada ao Back4App por meio de uma API REST.
 
-Currently, two official plugins are available:
+O projeto foi desenvolvido como atividade acadêmica do curso de Sistemas para Internet da Universidade Católica de Pernambuco (UNICAP).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- Cadastro de novas tarefas.
+- Listagem de tarefas armazenadas no banco de dados.
+- Marcação de tarefas como concluídas.
+- Exclusão de tarefas.
+- Persistência dos dados após o recarregamento da página.
+- Interface responsiva.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS3
+- Back4App
+- REST API
+- Lucide React
+- Git e GitHub
+- Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Como executar o projeto
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/BeattrizMacedo/ToDoList.git
+```
+
+2. Acesse a pasta do projeto:
+
+```bash
+cd ToDoList
+```
+
+3. Instale as dependências:
+
+```bash
+npm install
+```
+
+4. Crie um arquivo `.env` na raiz do projeto, utilizando o `.env.example` como referência.
+
+```env
+VITE_APP_ID=
+VITE_REST_KEY=
+```
+
+5. Preencha as variáveis com as credenciais do seu aplicativo Back4App.
+
+6. Crie uma classe chamada `Tarefa` no Back4App, contendo os campos `titulo` (String) e `concluida` (Boolean), e configure as permissões necessárias.
+
+7. Execute o projeto:
+
+```bash
+npm run dev
+```
+
+8. Acesse `http://localhost:5173/` no navegador.
+
+## Integração com a API
+
+A aplicação utiliza os métodos HTTP GET, POST, PUT e DELETE para consultar, cadastrar, atualizar e excluir tarefas no Back4App.
+
+## Deploy
+
+Acesse a aplicação: [To-Do List](LINK_DA_VERCEL)

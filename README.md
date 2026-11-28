@@ -71,4 +71,4 @@ A aplicação utiliza os métodos HTTP GET, POST, PUT e DELETE para consultar, c
 
 ## Deploy
 
-Acesse a aplicação: [To-Do List][LINK_DA_VERCEL](https://to-do-list-omega-five-74.vercel.app/)
+Acesse a aplicação: [To-Do List](https://to-do-list-omega-five-74.vercel.app/)
